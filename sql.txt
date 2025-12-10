@@ -1,0 +1,448 @@
+use focusfit;
+
+delete from aluno;
+
+
+CREATE TABLE IF NOT EXISTS aluno ( 
+                   academia VARCHAR(10) NOT NULL,
+                   username VARCHAR(100)  NOT NULL, 
+                   professor VARCHAR(100)  NOT NULL,
+                   nome VARCHAR(100),
+                   idade DECIMAL (6,2),
+                   altura DECIMAL (6,2),
+                   peso DECIMAL (6,2),
+                   imc DECIMAL (8,4), 
+                   proposito VARCHAR(250),
+                   diastreino VARCHAR(10),
+                   obs TEXT, 
+                   status VARCHAR(2) DEFAULT '1',
+                   enabled VARCHAR(2) DEFAULT '1',
+                   dthrstatus DATETIME DEFAULT NOW(), 
+                   dthrinclusao DATETIME DEFAULT NOW(), 
+                   dthralteracao DATETIME DEFAULT NOW(), 
+                   PRIMARY KEY (academia, username))
+                   ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+CREATE TABLE IF NOT EXISTS alunoexercicio(
+                   academia VARCHAR(10) NOT NULL,
+                   username VARCHAR(100)  NOT NULL, 
+                   exercicio VARCHAR(100)  NOT NULL,
+                   professor VARCHAR(100),
+                   serie VARCHAR(20),
+                    repeticao VARCHAR(20),
+                    duracao VARCHAR(20),
+                   diastreino VARCHAR(10),
+                   obs TEXT, 
+                   status VARCHAR(2) DEFAULT '1',
+                   enabled VARCHAR(2) DEFAULT '1',
+                   dthrstatus DATETIME DEFAULT NOW(), 
+                   dthrinclusao DATETIME DEFAULT NOW(), 
+                   dthralteracao DATETIME DEFAULT NOW(), 
+                   PRIMARY KEY (academia, username, exercicio))
+                   ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+CREATE TABLE IF NOT EXISTS exercicio(
+                    academia VARCHAR(10) NOT NULL,
+                    codigo VARCHAR(100) NOT NULL, 
+                    descricao TEXT,
+                    tipo VARCHAR(100),
+                   serie VARCHAR(20),
+                    repeticao VARCHAR(20),
+                    duracao VARCHAR(20),
+                   diastreino VARCHAR(10),
+                   obs TEXT, 
+                   status VARCHAR(2) DEFAULT '1',
+                   enabled VARCHAR(2) DEFAULT '1',
+                   dthrstatus DATETIME DEFAULT NOW(), 
+                   dthrinclusao DATETIME DEFAULT NOW(), 
+                   dthralteracao DATETIME DEFAULT NOW(), 
+                    PRIMARY KEY (academia, codigo))
+                    ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+
+
+INSERT INTO aluno (
+    academia, 
+    username, 
+    nome, 
+    professor, 
+    idade, 
+    altura, 
+    peso, 
+    imc,
+    obs,
+    proposito, 
+    diastreino, 
+    status, 
+    enabled, 
+    dthrstatus, 
+    dthrinclusao, 
+    dthralteracao
+) VALUES (
+    '0000000019',
+    '248.735.190-04',
+    'João Silva Santos',
+    '529.982.247-25',
+    FLOOR(RAND() * (88 - 10 + 1)) + 10,
+    ROUND(RAND() * (2.5 - 1.0) + 1.0, 2),
+    ROUND(RAND() * (120.0 - 20.0) + 20.0, 2),
+    ROUND(ROUND(RAND() * (120.0 - 20.0) + 20.0, 2) / (ROUND(RAND() * (2.5 - 1.0) + 1.0, 2) * ROUND(RAND() * (2.5 - 1.0) + 1.0, 2)), 2),
+    'Aluno iniciante na academia. Precisa de acompanhamento inicial.',
+    'DIVERSOS',
+    '1234567',
+    '1',
+    '1',
+    NOW(),
+    NOW(),
+    NOW()
+);
+INSERT INTO aluno (
+    academia, 
+    username, 
+    nome, 
+    professor, 
+    idade, 
+    altura, 
+    peso, 
+    imc,
+    obs,
+    proposito, 
+    diastreino, 
+    status, 
+    enabled, 
+    dthrstatus, 
+    dthrinclusao, 
+    dthralteracao
+) VALUES (
+    '0000000019',
+    '431.876.340-29',
+    'Maria Oliveira Costa',
+    '529.982.247-25',
+    FLOOR(RAND() * (88 - 10 + 1)) + 10,
+    ROUND(RAND() * (2.5 - 1.0) + 1.0, 2),
+    ROUND(RAND() * (120.0 - 20.0) + 20.0, 2),
+    ROUND(ROUND(RAND() * (120.0 - 20.0) + 20.0, 2) / (ROUND(RAND() * (2.5 - 1.0) + 1.0, 2) * ROUND(RAND() * (2.5 - 1.0) + 1.0, 2)), 2),
+    'Já praticava esportes antes. Tem boa resistência cardiovascular.',
+    'DIVERSOS',
+    '1234567',
+    '1',
+    '1',
+    NOW(),
+    NOW(),
+    NOW()
+);
+INSERT INTO aluno (
+    academia, 
+    username, 
+    nome, 
+    professor, 
+    idade, 
+    altura, 
+    peso, 
+    imc,
+    obs,
+    proposito, 
+    diastreino, 
+    status, 
+    enabled, 
+    dthrstatus, 
+    dthrinclusao, 
+    dthralteracao
+) VALUES (
+    '0000000019',
+    '759.213.480-54',
+    'Pedro Almeida Souza',
+    '529.982.247-25',
+    FLOOR(RAND() * (88 - 10 + 1)) + 10,
+    ROUND(RAND() * (2.5 - 1.0) + 1.0, 2),
+    ROUND(RAND() * (120.0 - 20.0) + 20.0, 2),
+    ROUND(ROUND(RAND() * (120.0 - 20.0) + 20.0, 2) / (ROUND(RAND() * (2.5 - 1.0) + 1.0, 2) * ROUND(RAND() * (2.5 - 1.0) + 1.0, 2)), 2),
+    'Objetivo: ganho de massa muscular. Tem restrição no ombro direito.',
+    'DIVERSOS',
+    '1234567',
+    '1',
+    '1',
+    NOW(),
+    NOW(),
+    NOW()
+);
+INSERT INTO aluno (
+    academia, 
+    username, 
+    nome, 
+    professor, 
+    idade, 
+    altura, 
+    peso, 
+    imc,
+    obs,
+    proposito, 
+    diastreino, 
+    status, 
+    enabled, 
+    dthrstatus, 
+    dthrinclusao, 
+    dthralteracao
+) VALUES (
+    '0000000019',
+    '692.347.120-83',
+    'Ana Pereira Lima',
+    '529.982.247-25',
+    FLOOR(RAND() * (88 - 10 + 1)) + 10,
+    ROUND(RAND() * (2.5 - 1.0) + 1.0, 2),
+    ROUND(RAND() * (120.0 - 20.0) + 20.0, 2),
+    ROUND(ROUND(RAND() * (120.0 - 20.0) + 20.0, 2) / (ROUND(RAND() * (2.5 - 1.0) + 1.0, 2) * ROUND(RAND() * (2.5 - 1.0) + 1.0, 2)), 2),
+    'Faz pilates duas vezes por semana. Precisa focar em exercícios de força.',
+    'DIVERSOS',
+    '1234567',
+    '1',
+    '1',
+    NOW(),
+    NOW(),
+    NOW()
+);
+INSERT INTO aluno (
+    academia, 
+    username, 
+    nome, 
+    professor, 
+    idade, 
+    altura, 
+    peso, 
+    imc,
+    obs,
+    proposito, 
+    diastreino, 
+    status, 
+    enabled, 
+    dthrstatus, 
+    dthrinclusao, 
+    dthralteracao
+) VALUES (
+    '0000000019',
+    '185.964.730-42',
+    'Carlos Rodrigues Martins',
+    '529.982.247-25',
+    FLOOR(RAND() * (88 - 10 + 1)) + 10,
+    ROUND(RAND() * (2.5 - 1.0) + 1.0, 2),
+    ROUND(RAND() * (120.0 - 20.0) + 20.0, 2),
+    ROUND(ROUND(RAND() * (120.0 - 20.0) + 20.0, 2) / (ROUND(RAND() * (2.5 - 1.0) + 1.0, 2) * ROUND(RAND() * (2.5 - 1.0) + 1.0, 2)), 2),
+    'Ex-atleta. Retornando aos treinos após 2 anos de inatividade.',
+    'DIVERSOS',
+    '1234567',
+    '1',
+    '1',
+    NOW(),
+    NOW(),
+    NOW()
+);
+
+
+INSERT INTO alunoexercicio (academia, username, exercicio, serie, repeticao, duracao, diastreino, obs, enabled, status, dthrstatus, dthrinclusao, dthralteracao)
+VALUES 
+('0000000019', '248.735.190-04', 'EX001', '4', '12', '12', '1234567', 'Controle a descida e empurre com força', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '248.735.190-04', 'EX002', '4', '10', '10', '1234567', 'Mantenha as costas retas e desça até 90°', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '431.876.340-29', 'EX001', '4', '12', '12', '1234567', 'Controle a descida e empurre com força', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '431.876.340-29', 'EX002', '4', '10', '10', '1234567', 'Mantenha as costas retas e desça até 90°', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '759.213.480-54', 'EX001', '4', '12', '12', '1234567', 'Controle a descida e empurre com força', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '759.213.480-54', 'EX002', '4', '10', '10', '1234567', 'Mantenha as costas retas e desça até 90°', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '692.347.120-83', 'EX001', '4', '12', '12', '1234567', 'Controle a descida e empurre com força', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '692.347.120-83', 'EX002', '4', '10', '10', '1234567', 'Mantenha as costas retas e desça até 90°', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '185.964.730-42', 'EX001', '4', '12', '12', '1234567', 'Controle a descida e empurre com força', '1', '1', NOW(), NOW(), NOW()),
+
+('0000000019', '185.964.730-42', 'EX002', '4', '10', '10', '1234567', 'Mantenha as costas retas e desça até 90°', '1', '1', NOW(), NOW(), NOW());
+
+
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX001', 'Supino Reto com Barra - Banco Plano', 
+    'MUSCULACAO', '4', '12', '12', 
+    'Controle a descida e empurre com força', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX002', 'Agachamento Livre com Barra', 
+    'MUSCULACAO', '4', '10', '10', 
+    'Mantenha as costas retas e desça até 90°', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX003', 'Esteira - Corrida Contínua', 
+    'CARDIO', '1', '20min', '20', 
+    'Manter ritmo constante, zona de queima de gordura', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX004', 'Remada Curvada com Barra', 
+    'MUSCULACAO', '4', '12', '12', 
+    'Tronco paralelo ao chão, puxar barra na direção do umbigo', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX005', 'Desenvolvimento Militar com Barra', 
+    'MUSCULACAO', '3', '10', '10', 
+    'Sentado, empurre a barra acima da cabeça com controle', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX006', 'Bicicleta Ergométrica - Sprint Intervalado', 
+    'CARDIO', '8', '30s/30s', NULL, 
+    '30s máximo esforço, 30s recuperação ativa', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX007', 'Rosca Direta com Barra W', 
+    'MUSCULACAO', '3', '15', '15', 
+    'Cotovelos fixos, contrair bíceps no topo do movimento', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX008', 'Tríceps Testa com Barra EZ', 
+    'MUSCULACAO', '3', '12', '12', 
+    'Deitado, descer barra em direção à testa com controle', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX009', 'Leg Press 45° - Carga Progressiva', 
+    'MUSCULACAO', '4', '12', '12', 
+    'Joelhos alinhados com pés, não travar as pernas', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX010', 'Elíptico - Resistência Variada', 
+    'CARDIO', '1', '25min', '25', 
+    'Alternar entre alta e baixa resistência a cada 5min', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX011', 'Prancha Abdominal - Isometria', 
+    'MUSCULACAO', '3', '60s', '60', 
+    'Manter alinhamento corporal, contrair core', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX012', 'Panturrilha em Pé - Máquina', 
+    'MUSCULACAO', '4', '20', '20', 
+    'Alongamento máximo na descida, explosão na subida', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX013', 'Crucifixo com Halteres - Banco Inclinado', 
+    'MUSCULACAO', '3', '15', '15', 
+    'Abertura controlada, sentir alongamento no peitoral', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX014', 'Escada Climber - High Intensity', 
+    'CARDIO', '10', '45s/15s', '15', 
+    'Ritmo intenso, foco em velocidade e coordenação', 
+    '1', '1', NOW(), NOW(), NOW()
+);
+
+
+INSERT INTO exercicio (
+    academia, codigo, descricao, tipo, serie, 
+    repeticao, duracao, obs, enabled, status, 
+    dthrstatus, dthrinclusao, dthralteracao
+) VALUES (
+    '0000000019', 'EX015', 'Puxada Alta Frente - Triângulo', 
+    'MUSCULACAO', '4', '10', '10', 
+    'Puxar até o peito, contrair escápulas', 
+    '1', '1', NOW(), NOW(), NOW()
+);

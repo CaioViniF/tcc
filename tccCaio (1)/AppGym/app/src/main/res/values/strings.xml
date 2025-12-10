@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">MoutTrainner</string>
+    <string name="refresh">Atualizar</string>
+    <string name="register">Cadastrar</string>
+    <string name="create_workout">Criar Treino</string>
+    <string name="logout">Sair</string>
+    <string name="no_students">Nenhum aluno</string>
+    <string name="no_students_registered">Nenhum aluno cadastrado</string>
+    <string name="click_register_to_add_first_student">Clique em \'Cadastrar\' para adicionar seu primeiro aluno</string>
+    <string name="loading_students">Carregando alunos...</string>
+    <string name="try_again">Tentar Novamente</string>
+    <string name="height">Altura</string>
+    <string name="weight">Peso</string>
+    <string name="bmi">IMC</string>
+    <string name="goal">Objetivo</string>
+    <string name="training_days">Dias de treino</string>
+    <string name="selected_for_workout">Selecionado para criar treino</string>
+    <string name="years">anos</string>
+    <string name="not_defined">Não definido</string>
+    <string name="name_not_informed">Nome não informado</string>
+</resources>
